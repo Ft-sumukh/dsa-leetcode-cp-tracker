@@ -43,6 +43,7 @@ Identify whether weaknesses in contests are due to:
 | 2026-11-17 | Codeforces | Codeforces Round 498 (Div. 3) | — | — | 1 | 1 (E) | 0 | Trees, DFS, Preorder, Euler Tour | None (Clean solve / Upsolve) |
 | 2026-11-18 | Codeforces | Codeforces Round 635 (Div. 1) | — | — | 1 | 1 (A) | 0 | Trees, DFS, Greedy, Subtree Size, Sorting | None (Clean solve / Upsolve) |
 | 2026-11-19 | Codeforces | Codeforces Round 722 (Div. 1) | — | — | 1 | 1 (A) | 0 | Trees, DP on Trees, Greedy, DFS | None (Clean solve / Upsolve) |
+| 2026-12-09 | Codeforces | Codeforces Round 1139 (Div. 2) | — | — | 1 | 1 (F) | 0 | Trees, Tree Knapsack DP, DFS | None (Clean solve / Upsolve) |
 
 *Platforms: Codeforces / CodeChef / AtCoder*
 
@@ -112,4 +113,14 @@ Identify whether weaknesses in contests are due to:
   * **Solution File:** [`codeforces/1528A_parsas_humongous_tree.cpp`](file:///d:/leetcode/codeforces/1528A_parsas_humongous_tree.cpp)
   * **Approach:** Because the objective is a sum of convex functions $|a_u - a_v|$, the optimal value for each vertex $u$ is guaranteed to lie at an extreme boundary: either $a_u = l_u$ or $a_u = r_u$. We run an iterative DFS to build parent pointers and topological order, then compute a 2-state Tree DP bottom-up in reverse DFS order: $dp[u][0]$ (if choosing $l_u$) and $dp[u][1]$ (if choosing $r_u$). For each child $v$, transition greedily by taking the maximum between $v$ picking $l_v$ and $r_v$. Total answer is $\max(dp[1][0], dp[1][1])$.
   * **Complexity:** Time $O(N)$ per testcase ($O(\sum N)$ overall), Space $O(N)$.
+
+### Codeforces Round 1139 (Div. 2) (Date: 2026-12-09)
+* **Contest URL:** [Codeforces Contest 2294](https://codeforces.com/contest/2294)
+* **Solved During/After:** F (2294F - Homecoming)
+* **Wrong Submissions:** 0
+* **Topics Involved:** Trees, Tree Knapsack DP, DFS
+* **Key Problem Review - 2294F (Homecoming):**
+  * **Solution File:** [`codeforces/2294F_homecoming.cpp`](file:///d:/leetcode/codeforces/2294F_homecoming.cpp)
+  * **Approach:** Any connected monochromatic subgraph $S$ has a unique highest vertex $h$ in the tree rooted at 1 and an optimal root $u^* \in S$ (choosing $R = u^*$ avoids wasting operations on ancestors of $u^*$). For every edge $(u, v)$ where $v$ is a child of $u$, orienting away from $u$ costs $w_d = (c_u - c_v + 26) \bmod 26$, while orienting upward towards $u$ costs $w_u = (c_v - c_u + 26) \bmod 26$. Maintain a 2-state Tree Knapsack DP: `dp[u][0][c]` (max size containing $u$ with cost $c$, $u^* \notin T_u$) and `dp[u][1][c]` (max size containing $u$ with cost $c$, $u^* \in T_u$), capping inner loops by $\min(k, 25 \cdot (\text{sz} - 1))$. The answer is $\max_{u, c \le k} dp[u][1][c]$.
+  * **Complexity:** Time $O(25 \cdot N \cdot K)$, Space $O(N \cdot K)$.
 
