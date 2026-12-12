@@ -44,6 +44,7 @@ Identify whether weaknesses in contests are due to:
 | 2026-11-18 | Codeforces | Codeforces Round 635 (Div. 1) | — | — | 1 | 1 (A) | 0 | Trees, DFS, Greedy, Subtree Size, Sorting | None (Clean solve / Upsolve) |
 | 2026-11-19 | Codeforces | Codeforces Round 722 (Div. 1) | — | — | 1 | 1 (A) | 0 | Trees, DP on Trees, Greedy, DFS | None (Clean solve / Upsolve) |
 | 2026-12-09 | Codeforces | Codeforces Round 1139 (Div. 2) | — | — | 2 | 2 (E, F) | 0 | Trees, BFS, Parity, Tree Knapsack DP, DFS | None (Clean solve / Upsolve) |
+| 2026-12-12 | Codeforces | Codeforces Round 1140 (Div. 3) | — | — | 1 | 1 (G) | 0 | Number Theory, Combinatorics, Euler's Totient, Harmonic Lemma | None (Clean solve / Upsolve) |
 
 *Platforms: Codeforces / CodeChef / AtCoder*
 
@@ -127,4 +128,14 @@ Identify whether weaknesses in contests are due to:
   * **Solution File:** [`codeforces/2294F_homecoming.cpp`](file:///d:/leetcode/codeforces/2294F_homecoming.cpp)
   * **Approach:** Any connected monochromatic subgraph $S$ has a unique highest vertex $h$ in the tree rooted at 1 and an optimal root $u^* \in S$ (choosing $R = u^*$ avoids wasting operations on ancestors of $u^*$). For every edge $(u, v)$ where $v$ is a child of $u$, orienting away from $u$ costs $w_d = (c_u - c_v + 26) \bmod 26$, while orienting upward towards $u$ costs $w_u = (c_v - c_u + 26) \bmod 26$. Maintain a 2-state Tree Knapsack DP: `dp[u][0][c]` (max size containing $u$ with cost $c$, $u^* \notin T_u$) and `dp[u][1][c]` (max size containing $u$ with cost $c$, $u^* \in T_u$), capping inner loops by $\min(k, 25 \cdot (\text{sz} - 1))$. The answer is $\max_{u, c \le k} dp[u][1][c]$.
   * **Complexity:** Time $O(25 \cdot N \cdot K)$, Space $O(N \cdot K)$.
+
+### Codeforces Round 1140 (Div. 3) (Date: 2026-12-12)
+* **Contest URL:** [Codeforces Contest 2295](https://codeforces.com/contest/2295)
+* **Solved During/After:** G (2295G - Shortest Statement Ever)
+* **Wrong Submissions:** 0
+* **Topics Involved:** Number Theory, Combinatorics, Euler's Totient Function, Möbius Inversion / Floor-Division Blocking
+* **Key Problem Review - 2295G (Shortest Statement Ever):**
+  * **Solution File:** [`codeforces/2295G_shortest_statement_ever.cpp`](file:///d:/leetcode/codeforces/2295G_shortest_statement_ever.cpp)
+  * **Approach:** Using $\gcd(x+y, y+z, x+z) = \gcd(x, y, z) \cdot (1 + \mathbf{1}[v_2(x) = v_2(y) = v_2(z)])$ and $\gcd(x, y, z) = \sum_{d \mid \gcd(x, y, z)} \varphi(d)$, the sum simplifies to $\sum_{d=1}^n \varphi(d) \lfloor n/d \rfloor^3 + \sum_{d=1}^n w(d) \lfloor (\lfloor n/d \rfloor + 1)/2 \rfloor^3$, where $w(d) = \varphi(d)$ for odd $d$ and $2\varphi(d)$ for even $d$. Precompute $\varphi$ via linear sieve and prefix sums up to $\max n$, then evaluate each query in $O(\sqrt{n})$ using floor-division blocking.
+  * **Complexity:** Time $O(\max n + \sum \sqrt{n})$, Space $O(\max n)$.
 
