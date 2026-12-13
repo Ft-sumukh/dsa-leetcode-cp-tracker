@@ -45,6 +45,7 @@ Identify whether weaknesses in contests are due to:
 | 2026-11-19 | Codeforces | Codeforces Round 722 (Div. 1) | — | — | 1 | 1 (A) | 0 | Trees, DP on Trees, Greedy, DFS | None (Clean solve / Upsolve) |
 | 2026-12-09 | Codeforces | Codeforces Round 1139 (Div. 2) | — | — | 2 | 2 (E, F) | 0 | Trees, BFS, Parity, Tree Knapsack DP, DFS | None (Clean solve / Upsolve) |
 | 2026-12-12 | Codeforces | Codeforces Round 1140 (Div. 3) | — | — | 1 | 1 (G) | 0 | Number Theory, Combinatorics, Euler's Totient, Harmonic Lemma | None (Clean solve / Upsolve) |
+| 2026-12-13 | Codeforces | 2026-2027 ICPC, NERC, Northern Eurasia Finals | — | — | 1 | 1 (M) | 0 | Linear Algebra, Bareiss Gauss-Jordan, BigInt | None (Clean solve / Upsolve) |
 
 *Platforms: Codeforces / CodeChef / AtCoder*
 
@@ -138,4 +139,14 @@ Identify whether weaknesses in contests are due to:
   * **Solution File:** [`codeforces/2295G_shortest_statement_ever.cpp`](file:///d:/leetcode/codeforces/2295G_shortest_statement_ever.cpp)
   * **Approach:** Using $\gcd(x+y, y+z, x+z) = \gcd(x, y, z) \cdot (1 + \mathbf{1}[v_2(x) = v_2(y) = v_2(z)])$ and $\gcd(x, y, z) = \sum_{d \mid \gcd(x, y, z)} \varphi(d)$, the sum simplifies to $\sum_{d=1}^n \varphi(d) \lfloor n/d \rfloor^3 + \sum_{d=1}^n w(d) \lfloor (\lfloor n/d \rfloor + 1)/2 \rfloor^3$, where $w(d) = \varphi(d)$ for odd $d$ and $2\varphi(d)$ for even $d$. Precompute $\varphi$ via linear sieve and prefix sums up to $\max n$, then evaluate each query in $O(\sqrt{n})$ using floor-division blocking.
   * **Complexity:** Time $O(\max n + \sum \sqrt{n})$, Space $O(\max n)$.
+
+### 2026-2027 ICPC, NERC, Northern Eurasia Finals (Date: 2026-12-13)
+* **Contest URL:** [Codeforces Contest 2296](https://codeforces.com/contest/2296)
+* **Solved During/After:** M (2296M - Matching Skies)
+* **Wrong Submissions:** 0
+* **Topics Involved:** Linear Algebra, Bareiss Fraction-Free Gauss-Jordan Elimination, Arbitrary-Precision Arithmetic (`BigInt`)
+* **Key Problem Review - 2296M (Matching Skies):**
+  * **Solution File:** [`codeforces/2296M_matching_skies.cpp`](file:///d:/leetcode/codeforces/2296M_matching_skies.cpp)
+  * **Approach:** Treat each projector $j \in \{1..n\}$ as a column vector $v_j \in \{0, 1\}^{n-1}$ over the $n-1$ stars. Because $n$ vectors in $\mathbb{R}^{n-1}$ are linearly dependent, there exists a non-zero vector $x \in \mathbb{R}^n$ with $\sum x_j v_j = 0$. Splitting projectors into $A = \{j : x_j > 0\}$ and $B = \{j : x_j < 0\}$ yields two disjoint, non-empty subsets whose star unions are identical and non-empty. Compute $x$ exactly without floating-point precision loss using Bareiss fraction-free Gauss-Jordan elimination over signed `BigInt` (base $10^9$).
+  * **Complexity:** Time $O(n^3 \cdot L^2)$ ($L \le 12$ limbs for $n \le 100$), Space $O(n^2 \cdot L)$.
 
