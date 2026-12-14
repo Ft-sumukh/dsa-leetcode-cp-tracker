@@ -46,6 +46,7 @@ Identify whether weaknesses in contests are due to:
 | 2026-12-09 | Codeforces | Codeforces Round 1139 (Div. 2) | — | — | 2 | 2 (E, F) | 0 | Trees, BFS, Parity, Tree Knapsack DP, DFS | None (Clean solve / Upsolve) |
 | 2026-12-12 | Codeforces | Codeforces Round 1140 (Div. 3) | — | — | 1 | 1 (G) | 0 | Number Theory, Combinatorics, Euler's Totient, Harmonic Lemma | None (Clean solve / Upsolve) |
 | 2026-12-13 | Codeforces | 2026-2027 ICPC, NERC, Northern Eurasia Finals | — | — | 1 | 1 (M) | 0 | Linear Algebra, Bareiss Gauss-Jordan, BigInt | None (Clean solve / Upsolve) |
+| 2026-12-14 | Codeforces | Kotlin Heroes: Episode 15 | — | — | 1 | 0 (E attempted) | 1 (WA) | Binary Search, Greedy, DP | Forward step `i = 0; i += mid + 1` fails samples 3,5,6,7,8; needs backward `i = n - 1 - mid` |
 
 *Platforms: Codeforces / CodeChef / AtCoder*
 
@@ -149,4 +150,14 @@ Identify whether weaknesses in contests are due to:
   * **Solution File:** [`codeforces/2296M_matching_skies.cpp`](file:///d:/leetcode/codeforces/2296M_matching_skies.cpp)
   * **Approach:** Treat each projector $j \in \{1..n\}$ as a column vector $v_j \in \{0, 1\}^{n-1}$ over the $n-1$ stars. Because $n$ vectors in $\mathbb{R}^{n-1}$ are linearly dependent, there exists a non-zero vector $x \in \mathbb{R}^n$ with $\sum x_j v_j = 0$. Splitting projectors into $A = \{j : x_j > 0\}$ and $B = \{j : x_j < 0\}$ yields two disjoint, non-empty subsets whose star unions are identical and non-empty. Compute $x$ exactly without floating-point precision loss using Bareiss fraction-free Gauss-Jordan elimination over signed `BigInt` (base $10^9$).
   * **Complexity:** Time $O(n^3 \cdot L^2)$ ($L \le 12$ limbs for $n \le 100$), Space $O(n^2 \cdot L)$.
+
+### Kotlin Heroes: Episode 15 (Date: 2026-12-14)
+* **Contest URL:** [Codeforces Contest 2282](https://codeforces.com/contest/2282)
+* **Attempted:** E (2282E - Semester)
+* **Wrong Submissions:** 1 (WA on samples 3, 5, 6, 7, 8)
+* **Topics Involved:** Binary Search, Greedy, Dynamic Programming
+* **Key Problem Review - 2282E (Semester):**
+  * **Solution File:** [`codeforces/2282E_semester.cpp`](file:///d:/leetcode/codeforces/2282E_semester.cpp)
+  * **Bug / Fix Analysis:** Pushed user's initial forward-stepping binary search (`i = 0; i < n; i += mid + 1`), which fails samples 3, 5, 6, 7, and 8 because attending index `0` is suboptimal when skipping up to `mid` classes at the start saves heavier elements near the end. Since $a$ is strictly increasing, $dp[i]$ is strictly increasing, so optimal selection steps backwards from `n - 1 - mid` (`for (int i = n - 1 - mid; i >= 0; i -= mid + 1)`).
+  * **Complexity:** Time $O(N \log N)$, Space $O(N)$.
 
