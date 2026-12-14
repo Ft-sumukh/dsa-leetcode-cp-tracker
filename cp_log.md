@@ -157,7 +157,7 @@ Identify whether weaknesses in contests are due to:
 * **Wrong Submissions:** 1 (WA on samples 3, 5, 6, 7, 8)
 * **Topics Involved:** Binary Search, Greedy, Dynamic Programming
 * **Key Problem Review - 2282E (Semester):**
-  * **Solution File:** [`codeforces/2282E_semester.cpp`](file:///d:/leetcode/codeforces/2282E_semester.cpp)
+  * **Solution Files:** [`codeforces/2282E_semester.cpp`](file:///d:/leetcode/codeforces/2282E_semester.cpp), [`codeforces/2282E_semester.kt`](file:///d:/leetcode/codeforces/2282E_semester.kt)
   * **Bug / Fix Analysis:** Pushed user's initial forward-stepping binary search (`i = 0; i < n; i += mid + 1`), which fails samples 3, 5, 6, 7, and 8 because attending index `0` is suboptimal when skipping up to `mid` classes at the start saves heavier elements near the end. Since $a$ is strictly increasing, $dp[i]$ is strictly increasing, so optimal selection steps backwards from `n - 1 - mid` (`for (int i = n - 1 - mid; i >= 0; i -= mid + 1)`).
   * **Complexity:** Time $O(N \log N)$, Space $O(N)$.
 
