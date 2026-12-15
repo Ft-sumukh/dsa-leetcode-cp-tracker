@@ -10,7 +10,7 @@ Welcome! This repository tracks your journey to becoming a strong problem solver
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **DSA Progress** | 121 / —  | 28 | 69 | 24 | Initialize topics & start practicing basics |
 | **LeetCode** | 121 | 28 | 69 | 24 | Establish a daily habit |
-| **Competitive Programming** | 9 Contests (10 Solved) | — | 5 | 5 | Participate in live rated rounds & upsolve |
+| **Competitive Programming** | 10 Contests (11 Solved) | — | 5 | 6 | Participate in live rated rounds & upsolve |
 
 ### 📈 Overall Totals
 * **Total Solved:** 121

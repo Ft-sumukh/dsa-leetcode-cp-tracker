@@ -47,6 +47,7 @@ Identify whether weaknesses in contests are due to:
 | 2026-12-12 | Codeforces | Codeforces Round 1140 (Div. 3) | — | — | 1 | 1 (G) | 0 | Number Theory, Combinatorics, Euler's Totient, Harmonic Lemma | None (Clean solve / Upsolve) |
 | 2026-12-13 | Codeforces | 2026-2027 ICPC, NERC, Northern Eurasia Finals | — | — | 1 | 1 (M) | 1 (TLE) | Linear Algebra, Gaussian Elimination, High-Precision Float | TLE on previous BigInt Bareiss Gauss-Jordan; replaced with Boost `cpp_dec_float<200>` Gaussian elimination |
 | 2026-12-14 | Codeforces | Kotlin Heroes: Episode 15 | — | — | 1 | 0 (E attempted) | 1 (WA) | Binary Search, Greedy, DP | Forward step `i = 0; i += mid + 1` fails samples 3,5,6,7,8; needs backward `i = n - 1 - mid` |
+| 2026-12-15 | Codeforces | Codeforces Round 1141 (Div. 2) | — | — | 1 | 1 (D2) | 0 | Math, Number Theory, Extended GCD, CRT | None (Clean solve / Upsolve) |
 
 *Platforms: Codeforces / CodeChef / AtCoder*
 
@@ -161,4 +162,14 @@ Identify whether weaknesses in contests are due to:
   * **Solution Files:** [`codeforces/2282E_semester.cpp`](file:///d:/leetcode/codeforces/2282E_semester.cpp), [`codeforces/2282E_semester.kt`](file:///d:/leetcode/codeforces/2282E_semester.kt)
   * **Bug / Fix Analysis:** Pushed user's initial forward-stepping binary search (`i = 0; i < n; i += mid + 1`), which fails samples 3, 5, 6, 7, and 8 because attending index `0` is suboptimal when skipping up to `mid` classes at the start saves heavier elements near the end. Since $a$ is strictly increasing, $dp[i]$ is strictly increasing, so optimal selection steps backwards from `n - 1 - mid` (`for (int i = n - 1 - mid; i >= 0; i -= mid + 1)`).
   * **Complexity:** Time $O(N \log N)$, Space $O(N)$.
+
+### Codeforces Round 1141 (Div. 2) (Date: 2026-12-15)
+* **Contest URL:** [Codeforces Contest 2297](https://codeforces.com/contest/2297)
+* **Solved During/After:** D2 (2297D2 - Add and Protect (hard version))
+* **Wrong Submissions:** 0
+* **Topics Involved:** Math, Number Theory, Extended Euclidean Algorithm, Modular Arithmetic
+* **Key Problem Review - 2297D2 (Add and Protect (hard version)):**
+  * **Solution File:** [`codeforces/2297D2_add_and_protect.cpp`](file:///d:/leetcode/codeforces/2297D2_add_and_protect.cpp)
+  * **Approach:** Letting $S = \sum c_i$, the target values satisfy $c_i \equiv a_i - b_i + S \pmod m$. Summing over all $n$ elements gives $(n - 1)S \equiv B - A \pmod m$, so a valid operation sequence exists iff $B \equiv A \pmod{g}$ where $g = \gcd(n - 1, m)$. Maximize $B = n(m - 1) - ((n(m - 1) - A) \bmod g)$, set $b_0 = m - 1 - \text{rem}$ and $b_i = m - 1$ for $i \ge 1$, solve for $S \bmod m$ via Extended GCD, and restore $c_i = (a_i - b_i + s_0) \bmod m$.
+  * **Complexity:** Time $O(n + \log m)$ per test case, Space $O(n)$.
 
