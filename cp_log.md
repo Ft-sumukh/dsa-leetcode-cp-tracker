@@ -26,7 +26,7 @@ Identify whether weaknesses in contests are due to:
 | Problem-solving | |
 | Speed | |
 | Mathematics | |
-| Implementation | 1x (2296M: Custom BigInt Bareiss Gauss-Jordan hit TLE; resolved via Boost cpp_dec_float<200> Gaussian elimination + back-substitution) |
+| Implementation | 1x (2296M: Custom BigInt Bareiss hit TLE, Boost cpp_dec_float<200> hit CE on judge; resolved via Modular Gaussian Elimination + Garner CRT) |
 | Debugging | |
 | Contest Strategy | |
 | Understanding Problem | |
@@ -45,7 +45,7 @@ Identify whether weaknesses in contests are due to:
 | 2026-11-19 | Codeforces | Codeforces Round 722 (Div. 1) | — | — | 1 | 1 (A) | 0 | Trees, DP on Trees, Greedy, DFS | None (Clean solve / Upsolve) |
 | 2026-12-09 | Codeforces | Codeforces Round 1139 (Div. 2) | — | — | 2 | 2 (E, F) | 0 | Trees, BFS, Parity, Tree Knapsack DP, DFS | None (Clean solve / Upsolve) |
 | 2026-12-12 | Codeforces | Codeforces Round 1140 (Div. 3) | — | — | 1 | 1 (G) | 0 | Number Theory, Combinatorics, Euler's Totient, Harmonic Lemma | None (Clean solve / Upsolve) |
-| 2026-12-13 | Codeforces | 2026-2027 ICPC, NERC, Northern Eurasia Finals | — | — | 1 | 1 (M) | 1 (TLE) | Linear Algebra, Gaussian Elimination, High-Precision Float | TLE on previous BigInt Bareiss Gauss-Jordan; replaced with Boost `cpp_dec_float<200>` Gaussian elimination |
+| 2026-12-13 | Codeforces | 2026-2027 ICPC, NERC, Northern Eurasia Finals | — | — | 1 | 1 (M) | 2 (TLE, CE) | Linear Algebra, Modular Gaussian Elimination, CRT (Garner) | BigInt Bareiss hit TLE, Boost `cpp_dec_float<200>` hit CE; resolved with 12-prime CRT + Garner |
 | 2026-12-14 | Codeforces | Kotlin Heroes: Episode 15 | — | — | 1 | 0 (E attempted) | 1 (WA) | Binary Search, Greedy, DP | Forward step `i = 0; i += mid + 1` fails samples 3,5,6,7,8; needs backward `i = n - 1 - mid` |
 | 2026-12-15 | Codeforces | Codeforces Round 1141 (Div. 2) | — | — | 1 | 1 (D2) | 0 | Math, Number Theory, Extended GCD, CRT | None (Clean solve / Upsolve) |
 
@@ -142,16 +142,16 @@ Identify whether weaknesses in contests are due to:
   * **Approach:** Using $\gcd(x+y, y+z, x+z) = \gcd(x, y, z) \cdot (1 + \mathbf{1}[v_2(x) = v_2(y) = v_2(z)])$ and $\gcd(x, y, z) = \sum_{d \mid \gcd(x, y, z)} \varphi(d)$, the sum simplifies to $\sum_{d=1}^n \varphi(d) \lfloor n/d \rfloor^3 + \sum_{d=1}^n w(d) \lfloor (\lfloor n/d \rfloor + 1)/2 \rfloor^3$, where $w(d) = \varphi(d)$ for odd $d$ and $2\varphi(d)$ for even $d$. Precompute $\varphi$ via linear sieve and prefix sums up to $\max n$, then evaluate each query in $O(\sqrt{n})$ using floor-division blocking.
   * **Complexity:** Time $O(\max n + \sum \sqrt{n})$, Space $O(\max n)$.
 
-### 2026-2027 ICPC, NERC, Northern Eurasia Finals (Date: 2026-12-13 / Updated 2026-12-14)
+### 2026-2027 ICPC, NERC, Northern Eurasia Finals (Date: 2026-12-13 / Updated 2026-12-15)
 * **Contest URL:** [Codeforces Contest 2296](https://codeforces.com/contest/2296)
 * **Solved During/After:** M (2296M - Matching Skies)
-* **Wrong Submissions:** 1 (TLE on previous `BigInt` Bareiss version)
-* **Main Reason for Failure / Refactoring:** The initial custom `BigInt` Bareiss fraction-free Gauss-Jordan elimination updated all rows above and below each pivot using slow `BigInt` division, causing TLE. Replaced with standard partial-pivoting Gaussian elimination and back-substitution using `boost::multiprecision::cpp_dec_float<200>`, providing 200 decimal digits of precision (well above the ~100-digit Hadamard determinant bound) with fast forward elimination.
-* **Topics Involved:** Linear Algebra, Gaussian Elimination, High-Precision Floating-Point (`cpp_dec_float<200>`)
+* **Wrong Submissions:** 2 (TLE on `BigInt` Bareiss; CE on `boost/multiprecision/cpp_dec_float.hpp`)
+* **Main Reason for Failure / Refactoring:** Custom `BigInt` Bareiss hit TLE, and Boost `cpp_dec_float<200>` failed to compile on the judge. Replaced with pure standard C++ **Modular Gaussian Elimination + Chinese Remainder Theorem (Garner's algorithm)** using 12 distinct 31-bit primes ($> 10^{108} \gg 2 \cdot 10^{99}$ Hadamard bound) and mixed-radix sign comparison against $(P_i - 1)/2$.
+* **Topics Involved:** Linear Algebra, Modular Gaussian Elimination, Chinese Remainder Theorem (Garner's Algorithm)
 * **Key Problem Review - 2296M (Matching Skies):**
   * **Solution File:** [`codeforces/2296M_matching_skies.cpp`](file:///d:/leetcode/codeforces/2296M_matching_skies.cpp)
-  * **Approach:** Treat each projector $j \in \{1..n\}$ as a column vector $v_j \in \{0, 1\}^{n-1}$ over the $n-1$ stars. Because $n$ vectors in $\mathbb{R}^{n-1}$ are linearly dependent, there exists a non-zero vector $x \in \mathbb{R}^n$ with $\sum x_j v_j = 0$. Run Gaussian elimination with partial pivoting using `cpp_dec_float<200>`, assign `ans[freeCol] = 1`, and compute the remaining coefficients via back-substitution. Splitting projectors into $\{i : ans[i] > 0\}$ and $\{i : ans[i] < 0\}$ produces two disjoint, non-empty subsets whose star unions match.
-  * **Complexity:** Time $O(n^3)$ high-precision operations, Space $O(n^2)$.
+  * **Approach:** Treat each projector $j \in \{1..n\}$ as a column vector $v_j \in \{0, 1\}^{n-1}$ over the $n-1$ stars. Because $n$ vectors in $\mathbb{R}^{n-1}$ are linearly dependent, there exists $x \in \mathbb{Z}^n \setminus \{0\}$ with $Mx = 0$ and $|x_j| \le 10^{99}$. Find exact rank $r$ and an invertible $r \times r$ submatrix via modular elimination, solve $M_{\text{sub}} y \equiv -\text{rhs} \pmod P$ across 12 non-singular 31-bit primes to obtain $x_j \equiv \det(M_{\text{sub}}) \cdot y_j \pmod P$, recover mixed-radix Garner digits, and compare against $(P_i - 1)/2$ to partition into positive and negative dome sets.
+  * **Complexity:** Time $O(n^3)$ 64-bit modular arithmetic, Space $O(n^2)$.
 
 ### Kotlin Heroes: Episode 15 (Date: 2026-12-14)
 * **Contest URL:** [Codeforces Contest 2282](https://codeforces.com/contest/2282)
